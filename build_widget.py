@@ -128,38 +128,76 @@ dependencies {
     "app/src/main/res/drawable/bg_glass_container.xml": """<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#C8F7F4EE" />
+    <solid android:color="#D6F8F5EF" />
     <stroke
-        android:width="1dp"
-        android:color="#88FFFFFF" />
-    <corners android:radius="26dp" />
+        android:width="1.2dp"
+        android:color="#A8FFFFFF" />
+    <corners android:radius="28dp" />
 </shape>
 """,
 
     "app/src/main/res/drawable/bg_plant_row.xml": """<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#B3FFFFFF" />
+    <solid android:color="#C8FFFFFF" />
     <stroke
         android:width="1dp"
-        android:color="#70FFFFFF" />
-    <corners android:radius="18dp" />
+        android:color="#8CFFFFFF" />
+    <corners android:radius="20dp" />
+</shape>
+""",
+
+    "app/src/main/res/drawable/bg_app_card.xml": """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <stroke
+        android:width="1dp"
+        android:color="#EAE4D9" />
+    <corners android:radius="20dp" />
 </shape>
 """,
 
     "app/src/main/res/drawable/bg_days_badge.xml": """<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#8CE8EFEA" />
+    <solid android:color="#E4EFE8" />
     <corners android:radius="100dp" />
 </shape>
 """,
 
-    "app/src/main/res/drawable/bg_reset_btn.xml": """<?xml version="1.0" encoding="utf-8"?>
+    "app/src/main/res/drawable/bg_days_badge_warm.xml": """<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#2E5B78" />
+    <solid android:color="#F7E5D4" />
     <corners android:radius="100dp" />
+</shape>
+""",
+
+    "app/src/main/res/drawable/bg_water_btn.xml": """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#28587A" />
+    <corners android:radius="100dp" />
+</shape>
+""",
+
+    "app/src/main/res/drawable/bg_water_btn_done.xml": """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#D9E2DF" />
+    <corners android:radius="100dp" />
+</shape>
+""",
+
+    "app/src/main/res/drawable/bg_quick_add.xml": """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <stroke
+        android:width="1dp"
+        android:color="#E3DDD2" />
+    <corners android:radius="18dp" />
 </shape>
 """,
 
@@ -170,7 +208,7 @@ dependencies {
     android:layout_height="match_parent"
     android:background="@drawable/bg_glass_container"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="13dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -184,19 +222,20 @@ dependencies {
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="ANNAFFIATURA PIANTE"
-            android:textColor="#1F2421"
+            android:text="💧 ANNAFFIATURA PIANTE"
+            android:textColor="#1B221E"
             android:textSize="11sp"
             android:textStyle="bold"
-            android:letterSpacing="0.05" />
+            android:letterSpacing="0.04" />
 
         <TextView
             android:id="@+id/tv_last_sync"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Aggiornato: 3:00"
-            android:textColor="#555E58"
-            android:textSize="10sp" />
+            android:text="↻ Aggiornato: 3:00"
+            android:textColor="#57605A"
+            android:textSize="10sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <ListView
@@ -205,7 +244,7 @@ dependencies {
         android:layout_height="0dp"
         android:layout_weight="1"
         android:divider="@android:color/transparent"
-        android:dividerHeight="6dp"
+        android:dividerHeight="7dp"
         android:scrollbars="none" />
 </LinearLayout>
 """,
@@ -218,8 +257,8 @@ dependencies {
     android:background="@drawable/bg_plant_row"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="12dp"
-    android:paddingVertical="8dp">
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="9dp">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -234,20 +273,20 @@ dependencies {
             android:maxLines="1"
             android:ellipsize="end"
             android:text="Pianta"
-            android:textColor="#171B18"
-            android:textSize="13sp"
+            android:textColor="#161C18"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tv_days_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_marginTop="4dp"
             android:background="@drawable/bg_days_badge"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="9dp"
             android:paddingVertical="2dp"
             android:text="Oggi"
-            android:textColor="#2E4A3B"
+            android:textColor="#2A4738"
             android:textSize="10sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -256,14 +295,15 @@ dependencies {
         android:id="@+id/btn_reset_plant"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:background="@drawable/bg_reset_btn"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="6dp"
-        android:text="Reset"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/bg_water_btn"
+        android:paddingHorizontal="13dp"
+        android:paddingVertical="7dp"
+        android:text="💧 ANNAFFIA"
         android:textColor="#FFFFFF"
-        android:textSize="11sp"
-        android:textStyle="bold" />
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.04" />
 </LinearLayout>
 """,
 
@@ -271,48 +311,84 @@ dependencies {
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F4EE"
+    android:background="#F6F3EC"
     android:orientation="vertical"
-    android:padding="16dp">
-
-    <TextView
-        android:id="@+id/tv_header_count"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Le mie piante"
-        android:textColor="#171B18"
-        android:textSize="22sp"
-        android:textStyle="bold" />
+    android:paddingHorizontal="18dp"
+    android:paddingTop="24dp"
+    android:paddingBottom="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_header_count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Le mie Piante"
+            android:textColor="#1A1E1B"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_focus_add"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_quick_add"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="#1A1E1B"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_quick_add"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp">
+
+        <TextView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="#4C544E"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/et_new_plant"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_plant_row"
-            android:hint="Nuova pianta..."
+            android:background="@android:color/transparent"
+            android:hint="Aggiungi nuova pianta..."
             android:inputType="textCapWords"
-            android:paddingHorizontal="14dp"
-            android:paddingVertical="10dp"
-            android:textColor="#171B18"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"
+            android:textColor="#1A1E1B"
+            android:textColorHint="#7A827C"
             android:textSize="14sp" />
 
-        <Button
+        <TextView
             android:id="@+id/btn_add_plant"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:backgroundTint="#2E5B78"
-            android:text="+ Aggiungi"
-            android:textColor="#FFFFFF" />
+            android:background="@drawable/bg_water_btn"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:text="Aggiungi"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -327,12 +403,38 @@ dependencies {
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_plant_row"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_app_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingHorizontal="12dp"
     android:paddingVertical="10dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/btn_up"
+            android:layout_width="28dp"
+            android:layout_height="20dp"
+            android:gravity="center"
+            android:text="▲"
+            android:textColor="#5D6660"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/btn_down"
+            android:layout_width="28dp"
+            android:layout_height="20dp"
+            android:gravity="center"
+            android:text="▼"
+            android:textColor="#5D6660"
+            android:textSize="11sp" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="0dp"
@@ -345,7 +447,7 @@ dependencies {
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Pianta"
-            android:textColor="#171B18"
+            android:textColor="#181D1A"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -354,43 +456,88 @@ dependencies {
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Oggi"
-            android:textColor="#555E58"
+            android:text="Ultima: Oggi"
+            android:textColor="#6A736D"
             android:textSize="12sp" />
     </LinearLayout>
 
-    <ImageButton
-        android:id="@+id/btn_up"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Sposta su"
-        android:src="@android:drawable/arrow_up_float" />
-
-    <ImageButton
-        android:id="@+id/btn_down"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Sposta giù"
-        android:src="@android:drawable/arrow_down_float" />
-
-    <ImageButton
+    <ImageView
         android:id="@+id/btn_rename"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Rinomina"
-        android:src="@android:drawable/ic_menu_edit" />
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:padding="7dp"
+        android:contentDescription="Rinomina" />
 
-    <ImageButton
+    <ImageView
         android:id="@+id/btn_delete"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Elimina"
-        android:src="@android:drawable/ic_menu_delete" />
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_marginStart="2dp"
+        android:padding="7dp"
+        android:contentDescription="Elimina" />
 </LinearLayout>
+""",
+
+    "app/src/main/java/com/pixel/planttracker/IconFactory.kt": """package com.pixel.planttracker
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
+
+object IconFactory {
+
+    fun createEditPencilBitmap(): Bitmap {
+        val size = 96
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#4A534E")
+            style = Paint.Style.STROKE
+            strokeWidth = 7f
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+        }
+
+        // Angled pencil body
+        canvas.save()
+        canvas.rotate(45f, size / 2f, size / 2f)
+        canvas.drawRoundRect(38f, 18f, 58f, 68f, 6f, 6f, paint)
+        val tip = Path().apply {
+            moveTo(38f, 66f)
+            lineTo(48f, 84f)
+            lineTo(58f, 66f)
+            close()
+        }
+        canvas.drawPath(tip, paint)
+        canvas.restore()
+        return bmp
+    }
+
+    fun createTrashCanBitmap(): Bitmap {
+        val size = 96
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#4A534E")
+            style = Paint.Style.STROKE
+            strokeWidth = 7f
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+        }
+
+        // Lid and handle
+        canvas.drawLine(22f, 28f, 74f, 28f, paint)
+        canvas.drawLine(38f, 18f, 58f, 18f, paint)
+        // Bin body
+        canvas.drawRoundRect(28f, 28f, 68f, 78f, 8f, 8f, paint)
+        // Vertical slats
+        canvas.drawLine(42f, 40f, 42f, 66f, paint)
+        canvas.drawLine(54f, 40f, 54f, 66f, paint)
+        return bmp
+    }
+}
 """,
 
     "app/src/main/java/com/pixel/planttracker/PlantStore.kt": """package com.pixel.planttracker
@@ -398,7 +545,10 @@ dependencies {
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
@@ -421,6 +571,11 @@ data class PlantItem(
             1 -> "1 giorno fa"
             else -> "$d giorni fa"
         }
+    }
+
+    fun formattedAppSubtitle(nowMs: Long = System.currentTimeMillis()): String {
+        val shortDate = SimpleDateFormat("dd MMM", Locale.ITALIAN).format(Date(lastWateredEpochMs))
+        return "Ultima: ${formattedCounter(nowMs)} ($shortDate)"
     }
 
     companion object {
@@ -518,6 +673,7 @@ object PlantStore {
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 
@@ -552,8 +708,28 @@ class PlantRemoteViewsFactory(
         if (position !in items.indices) return rv
 
         val plant = items[position]
+        val days = plant.daysSinceWatered()
+
         rv.setTextViewText(R.id.tv_plant_name, plant.name)
         rv.setTextViewText(R.id.tv_days_badge, plant.formattedCounter())
+
+        if (days >= 7) {
+            rv.setInt(R.id.tv_days_badge, "setBackgroundResource", R.drawable.bg_days_badge_warm)
+            rv.setTextColor(R.id.tv_days_badge, Color.parseColor("#7A3E12"))
+        } else {
+            rv.setInt(R.id.tv_days_badge, "setBackgroundResource", R.drawable.bg_days_badge)
+            rv.setTextColor(R.id.tv_days_badge, Color.parseColor("#2A4738"))
+        }
+
+        if (days == 0) {
+            rv.setTextViewText(R.id.btn_reset_plant, "💧 OK")
+            rv.setTextColor(R.id.btn_reset_plant, Color.parseColor("#2B3530"))
+            rv.setInt(R.id.btn_reset_plant, "setBackgroundResource", R.drawable.bg_water_btn_done)
+        } else {
+            rv.setTextViewText(R.id.btn_reset_plant, "💧 ANNAFFIA")
+            rv.setTextColor(R.id.btn_reset_plant, Color.WHITE)
+            rv.setInt(R.id.btn_reset_plant, "setBackgroundResource", R.drawable.bg_water_btn)
+        }
 
         val fillInIntent = Intent().apply {
             putExtra(PlantWidgetProvider.EXTRA_PLANT_ID, plant.id)
@@ -596,7 +772,7 @@ class PlantWidgetProvider : AppWidgetProvider() {
         const val ACTION_DAILY_TICK = "com.pixel.planttracker.ACTION_DAILY_TICK"
         const val EXTRA_PLANT_ID = "extra_plant_id"
 
-        fun updateAllWidgets(context: Context, syncLabel: String = "Aggiornato: 3:00") {
+        fun updateAllWidgets(context: Context, syncLabel: String = "↻ Aggiornato: 3:00") {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, PlantWidgetProvider::class.java))
             for (id in ids) {
@@ -609,7 +785,7 @@ class PlantWidgetProvider : AppWidgetProvider() {
             context: Context,
             appWidgetManager: AppWidgetManager,
             appWidgetId: Int,
-            syncLabel: String = "Aggiornato: 3:00"
+            syncLabel: String = "↻ Aggiornato: 3:00"
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_plants)
             views.setTextViewText(R.id.tv_last_sync, syncLabel)
@@ -702,7 +878,7 @@ class PlantWidgetProvider : AppWidgetProvider() {
             }
             ACTION_DAILY_TICK -> {
                 scheduleDailyThreeAmAlarm(context)
-                updateAllWidgets(context, "Aggiornato: 3:00")
+                updateAllWidgets(context, "↻ Aggiornato: 3:00")
             }
             Intent.ACTION_BOOT_COMPLETED -> {
                 scheduleDailyThreeAmAlarm(context)
@@ -719,9 +895,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -746,7 +921,8 @@ class MainActivity : AppCompatActivity() {
         tvCount = findViewById(R.id.tv_header_count)
         etNewPlant = findViewById(R.id.et_new_plant)
         rvPlants = findViewById(R.id.rv_plants)
-        val btnAdd: Button = findViewById(R.id.btn_add_plant)
+        val btnAdd: TextView = findViewById(R.id.btn_add_plant)
+        val btnFocusAdd: TextView = findViewById(R.id.btn_focus_add)
 
         plants.clear()
         plants.addAll(PlantStore.loadPlants(this))
@@ -780,6 +956,10 @@ class MainActivity : AppCompatActivity() {
 
         rvPlants.layoutManager = LinearLayoutManager(this)
         rvPlants.adapter = adapter
+
+        btnFocusAdd.setOnClickListener {
+            etNewPlant.requestFocus()
+        }
 
         btnAdd.setOnClickListener {
             val name = etNewPlant.text.toString().trim()
@@ -836,7 +1016,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshCountHeader() {
-        tvCount.text = "Le mie piante (${plants.size})"
+        tvCount.text = "Le mie Piante (${plants.size})"
     }
 
     private class PlantManageAdapter(
@@ -847,13 +1027,16 @@ class MainActivity : AppCompatActivity() {
         private val onDelete: (Int) -> Unit
     ) : RecyclerView.Adapter<PlantManageAdapter.VH>() {
 
+        private val pencilBmp = IconFactory.createEditPencilBitmap()
+        private val trashBmp = IconFactory.createTrashCanBitmap()
+
         class VH(view: View) : RecyclerView.ViewHolder(view) {
             val tvName: TextView = view.findViewById(R.id.tv_item_name)
             val tvDays: TextView = view.findViewById(R.id.tv_item_days)
-            val btnUp: ImageButton = view.findViewById(R.id.btn_up)
-            val btnDown: ImageButton = view.findViewById(R.id.btn_down)
-            val btnRename: ImageButton = view.findViewById(R.id.btn_rename)
-            val btnDelete: ImageButton = view.findViewById(R.id.btn_delete)
+            val btnUp: TextView = view.findViewById(R.id.btn_up)
+            val btnDown: TextView = view.findViewById(R.id.btn_down)
+            val btnRename: ImageView = view.findViewById(R.id.btn_rename)
+            val btnDelete: ImageView = view.findViewById(R.id.btn_delete)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -864,7 +1047,9 @@ class MainActivity : AppCompatActivity() {
         override fun onBindViewHolder(holder: VH, position: Int) {
             val item = items[position]
             holder.tvName.text = item.name
-            holder.tvDays.text = item.formattedCounter()
+            holder.tvDays.text = item.formattedAppSubtitle()
+            holder.btnRename.setImageBitmap(pencilBmp)
+            holder.btnDelete.setImageBitmap(trashBmp)
             holder.btnUp.setOnClickListener { onMoveUp(position) }
             holder.btnDown.setOnClickListener { onMoveDown(position) }
             holder.btnRename.setOnClickListener { onRename(position) }
@@ -882,4 +1067,4 @@ for path, content in files.items():
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
 
-print("Progetto Piante Tracker generato con successo.")
+print("Progetto Piante Tracker aggiornato con successo.")
