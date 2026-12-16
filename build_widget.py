@@ -150,11 +150,11 @@ dependencies {
     "app/src/main/res/drawable/bg_app_card.xml": """<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#FFFFFF" />
+    <solid android:color="#FFFCF8" />
     <stroke
         android:width="1dp"
-        android:color="#EAE4D9" />
-    <corners android:radius="20dp" />
+        android:color="#E7E1D6" />
+    <corners android:radius="22dp" />
 </shape>
 """,
 
@@ -193,11 +193,21 @@ dependencies {
     "app/src/main/res/drawable/bg_quick_add.xml": """<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#FFFFFF" />
+    <solid android:color="#FFFCF8" />
     <stroke
         android:width="1dp"
         android:color="#E3DDD2" />
-    <corners android:radius="18dp" />
+    <corners android:radius="20dp" />
+</shape>
+""",
+
+    "app/src/main/res/drawable/bg_top_circle_btn.xml": """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#FFFCF8" />
+    <stroke
+        android:width="1dp"
+        android:color="#E5DFD4" />
 </shape>
 """,
 
@@ -311,10 +321,10 @@ dependencies {
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F6F3EC"
+    android:background="#F5F2EB"
     android:orientation="vertical"
     android:paddingHorizontal="18dp"
-    android:paddingTop="24dp"
+    android:paddingTop="28dp"
     android:paddingBottom="16dp">
 
     <LinearLayout
@@ -329,18 +339,18 @@ dependencies {
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Le mie Piante"
-            android:textColor="#1A1E1B"
-            android:textSize="24sp"
+            android:textColor="#1D221E"
+            android:textSize="23sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btn_focus_add"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_quick_add"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_top_circle_btn"
             android:gravity="center"
             android:text="+"
-            android:textColor="#1A1E1B"
+            android:textColor="#1D221E"
             android:textSize="22sp" />
     </LinearLayout>
 
@@ -352,17 +362,16 @@ dependencies {
         android:background="@drawable/bg_quick_add"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="6dp">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp">
 
         <TextView
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:gravity="center"
             android:text="+"
-            android:textColor="#4C544E"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textColor="#555E58"
+            android:textSize="18sp" />
 
         <EditText
             android:id="@+id/et_new_plant"
@@ -373,9 +382,9 @@ dependencies {
             android:hint="Aggiungi nuova pianta..."
             android:inputType="textCapWords"
             android:paddingHorizontal="8dp"
-            android:paddingVertical="8dp"
-            android:textColor="#1A1E1B"
-            android:textColorHint="#7A827C"
+            android:paddingVertical="6dp"
+            android:textColor="#1D221E"
+            android:textColorHint="#7B847E"
             android:textSize="14sp" />
 
         <TextView
@@ -384,7 +393,7 @@ dependencies {
             android:layout_height="wrap_content"
             android:background="@drawable/bg_water_btn"
             android:paddingHorizontal="12dp"
-            android:paddingVertical="7dp"
+            android:paddingVertical="6dp"
             android:text="Aggiungi"
             android:textColor="#FFFFFF"
             android:textSize="11sp"
@@ -407,33 +416,33 @@ dependencies {
     android:background="@drawable/bg_app_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="12dp"
-    android:paddingVertical="10dp">
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="12dp">
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="10dp"
+        android:layout_marginEnd="12dp"
         android:gravity="center"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/btn_up"
-            android:layout_width="28dp"
-            android:layout_height="20dp"
+            android:layout_width="26dp"
+            android:layout_height="18dp"
             android:gravity="center"
             android:text="▲"
-            android:textColor="#5D6660"
-            android:textSize="11sp" />
+            android:textColor="#6A736D"
+            android:textSize="10sp" />
 
         <TextView
             android:id="@+id/btn_down"
-            android:layout_width="28dp"
-            android:layout_height="20dp"
+            android:layout_width="26dp"
+            android:layout_height="18dp"
             android:gravity="center"
             android:text="▼"
-            android:textColor="#5D6660"
-            android:textSize="11sp" />
+            android:textColor="#6A736D"
+            android:textSize="10sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -447,7 +456,7 @@ dependencies {
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Pianta"
-            android:textColor="#181D1A"
+            android:textColor="#1C211E"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -455,9 +464,9 @@ dependencies {
             android:id="@+id/tv_item_days"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:text="Ultima: Oggi"
-            android:textColor="#6A736D"
+            android:textColor="#747D77"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -472,7 +481,7 @@ dependencies {
         android:id="@+id/btn_delete"
         android:layout_width="34dp"
         android:layout_height="34dp"
-        android:layout_marginStart="2dp"
+        android:layout_marginStart="4dp"
         android:padding="7dp"
         android:contentDescription="Elimina" />
 </LinearLayout>
@@ -493,21 +502,20 @@ object IconFactory {
         val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#4A534E")
+            color = Color.parseColor("#555E58")
             style = Paint.Style.STROKE
-            strokeWidth = 7f
+            strokeWidth = 6.5f
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
         }
 
-        // Angled pencil body
         canvas.save()
         canvas.rotate(45f, size / 2f, size / 2f)
-        canvas.drawRoundRect(38f, 18f, 58f, 68f, 6f, 6f, paint)
+        canvas.drawRoundRect(40f, 18f, 56f, 68f, 5f, 5f, paint)
         val tip = Path().apply {
-            moveTo(38f, 66f)
+            moveTo(40f, 66f)
             lineTo(48f, 84f)
-            lineTo(58f, 66f)
+            lineTo(56f, 66f)
             close()
         }
         canvas.drawPath(tip, paint)
@@ -520,21 +528,18 @@ object IconFactory {
         val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#4A534E")
+            color = Color.parseColor("#555E58")
             style = Paint.Style.STROKE
-            strokeWidth = 7f
+            strokeWidth = 6.5f
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
         }
 
-        // Lid and handle
         canvas.drawLine(22f, 28f, 74f, 28f, paint)
-        canvas.drawLine(38f, 18f, 58f, 18f, paint)
-        // Bin body
-        canvas.drawRoundRect(28f, 28f, 68f, 78f, 8f, 8f, paint)
-        // Vertical slats
-        canvas.drawLine(42f, 40f, 42f, 66f, paint)
-        canvas.drawLine(54f, 40f, 54f, 66f, paint)
+        canvas.drawLine(39f, 18f, 57f, 18f, paint)
+        canvas.drawRoundRect(29f, 28f, 67f, 78f, 7f, 7f, paint)
+        canvas.drawLine(43f, 40f, 43f, 66f, paint)
+        canvas.drawLine(53f, 40f, 53f, 66f, paint)
         return bmp
     }
 }
@@ -1067,4 +1072,4 @@ for path, content in files.items():
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
 
-print("Progetto Piante Tracker aggiornato con successo.")
+print("Mini-app aggiornata senza modificare il widget.")
