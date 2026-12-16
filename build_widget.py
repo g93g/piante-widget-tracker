@@ -96,6 +96,19 @@ dependencies {
 }
 """,
 
+    "app/src/main/res/values/themes.xml": """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PianteTracker" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#F5F2EB</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#F5F2EB</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="colorPrimary">#28587A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+</resources>
+""",
+
     "app/src/main/AndroidManifest.xml": """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
@@ -106,7 +119,7 @@ dependencies {
         android:allowBackup="true"
         android:label="Piante Tracker"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+        android:theme="@style/Theme.PianteTracker">
 
         <activity
             android:name=".MainActivity"
@@ -346,12 +359,14 @@ dependencies {
 
     "app/src/main/res/layout/activity_main.xml": """<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F2EB"
+    android:fitsSystemWindows="true"
     android:orientation="vertical"
     android:paddingHorizontal="18dp"
-    android:paddingTop="28dp"
+    android:paddingTop="18dp"
     android:paddingBottom="16dp">
 
     <LinearLayout
@@ -443,19 +458,31 @@ dependencies {
     android:background="@drawable/bg_app_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="14dp"
+    android:paddingHorizontal="12dp"
     android:paddingVertical="12dp">
+
+    <TextView
+        android:id="@+id/btn_drag_handle"
+        android:layout_width="32dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="6dp"
+        android:contentDescription="Trascina per riordinare"
+        android:gravity="center"
+        android:text="⋮⋮"
+        android:textColor="#555E58"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="12dp"
+        android:layout_marginEnd="8dp"
         android:gravity="center"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/btn_up"
-            android:layout_width="26dp"
+            android:layout_width="24dp"
             android:layout_height="18dp"
             android:gravity="center"
             android:text="▲"
@@ -464,7 +491,7 @@ dependencies {
 
         <TextView
             android:id="@+id/btn_down"
-            android:layout_width="26dp"
+            android:layout_width="24dp"
             android:layout_height="18dp"
             android:gravity="center"
             android:text="▼"
@@ -923,15 +950,20 @@ class PlantWidgetProvider : AppWidgetProvider() {
 
     "app/src/main/java/com/pixel/planttracker/MainActivity.kt": """package com.pixel.planttracker
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.util.UUID
@@ -942,10 +974,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etNewPlant: EditText
     private lateinit var rvPlants: RecyclerView
     private lateinit var adapter: PlantManageAdapter
+    private lateinit var itemTouchHelper: ItemTouchHelper
     private val plants = mutableListOf<PlantItem>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        window.statusBarColor = Color.parseColor("#F5F2EB")
+        window.navigationBarColor = Color.parseColor("#F5F2EB")
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = true
+
         setContentView(R.layout.activity_main)
 
         PlantWidgetProvider.scheduleDailyThreeAmAlarm(this)
@@ -962,6 +1001,7 @@ class MainActivity : AppCompatActivity() {
 
         adapter = PlantManageAdapter(
             items = plants,
+            onStartDrag = { vh -> itemTouchHelper.startDrag(vh) },
             onMoveUp = { pos ->
                 if (pos > 0) {
                     val item = plants.removeAt(pos)
@@ -988,6 +1028,38 @@ class MainActivity : AppCompatActivity() {
 
         rvPlants.layoutManager = LinearLayoutManager(this)
         rvPlants.adapter = adapter
+
+        val touchCallback = object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.UP or ItemTouchHelper.DOWN,
+            0
+        ) {
+            override fun isLongPressDragEnabled(): Boolean = false
+
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean {
+                val fromPos = viewHolder.bindingAdapterPosition
+                val toPos = target.bindingAdapterPosition
+                if (fromPos == RecyclerView.NO_POSITION || toPos == RecyclerView.NO_POSITION) return false
+                val moved = plants.removeAt(fromPos)
+                plants.add(toPos, moved)
+                adapter.notifyItemMoved(fromPos, toPos)
+                return true
+            }
+
+            override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
+                super.clearView(recyclerView, viewHolder)
+                persistAndRefreshWidget()
+                adapter.notifyDataSetChanged()
+            }
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
+        }
+
+        itemTouchHelper = ItemTouchHelper(touchCallback)
+        itemTouchHelper.attachToRecyclerView(rvPlants)
 
         btnFocusAdd.setOnClickListener {
             etNewPlant.requestFocus()
@@ -1053,6 +1125,7 @@ class MainActivity : AppCompatActivity() {
 
     private class PlantManageAdapter(
         private val items: List<PlantItem>,
+        private val onStartDrag: (RecyclerView.ViewHolder) -> Unit,
         private val onMoveUp: (Int) -> Unit,
         private val onMoveDown: (Int) -> Unit,
         private val onRename: (Int) -> Unit,
@@ -1063,6 +1136,7 @@ class MainActivity : AppCompatActivity() {
         private val trashBmp = IconFactory.createTrashCanBitmap()
 
         class VH(view: View) : RecyclerView.ViewHolder(view) {
+            val dragHandle: TextView = view.findViewById(R.id.btn_drag_handle)
             val tvName: TextView = view.findViewById(R.id.tv_item_name)
             val tvDays: TextView = view.findViewById(R.id.tv_item_days)
             val btnUp: TextView = view.findViewById(R.id.btn_up)
@@ -1082,10 +1156,17 @@ class MainActivity : AppCompatActivity() {
             holder.tvDays.text = item.formattedAppSubtitle()
             holder.btnRename.setImageBitmap(pencilBmp)
             holder.btnDelete.setImageBitmap(trashBmp)
-            holder.btnUp.setOnClickListener { onMoveUp(position) }
-            holder.btnDown.setOnClickListener { onMoveDown(position) }
-            holder.btnRename.setOnClickListener { onRename(position) }
-            holder.btnDelete.setOnClickListener { onDelete(position) }
+
+            holder.dragHandle.setOnTouchListener { _, event ->
+                if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                    onStartDrag(holder)
+                }
+                false
+            }
+            holder.btnUp.setOnClickListener { onMoveUp(holder.bindingAdapterPosition) }
+            holder.btnDown.setOnClickListener { onMoveDown(holder.bindingAdapterPosition) }
+            holder.btnRename.setOnClickListener { onRename(holder.bindingAdapterPosition) }
+            holder.btnDelete.setOnClickListener { onDelete(holder.bindingAdapterPosition) }
         }
 
         override fun getItemCount(): Int = items.size
@@ -1099,4 +1180,4 @@ for path, content in files.items():
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
 
-print("Mini-app aggiornata senza modificare il widget.")
+print("Mini-app aggiornata con drag handle e status bar coerente.")
